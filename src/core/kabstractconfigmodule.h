@@ -250,6 +250,7 @@ public:
      */
     Q_SIGNAL void activationRequested(const QVariantList &args);
 
+public Q_SLOTS:
     /*!
      * \brief Loads the configuration data into the module.
      *
