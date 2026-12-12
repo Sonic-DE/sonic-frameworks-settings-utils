@@ -2,6 +2,10 @@
 
 Sonic Frameworks Settings Utils helps load and display the individual pages of SonicDE's System Settings.
 
+## Unreleased
+
+- Settings pages shown inside other apps, such as the Welcome Center, now load and save their settings for every kind of settings page.
+
 ## 6.31.0 (2026-10-20)
 
 No SonicDE-specific changes in this release; it brings the package up to date with upstream.
