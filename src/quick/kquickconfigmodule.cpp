@@ -141,6 +141,7 @@ QQuickItem *KQuickConfigModule::mainUi()
     new QQmlFileSelector(d->engine->engine().get(), this);
     d->engine->setSource(d->getResourceUrl(resourcePath));
     d->engine->rootContext()->setContextProperty(QStringLiteral("kcm"), this);
+    d->engine->setInitializationDelayed(false);
     d->engine->completeInitialization();
 
     if (d->engine->isError()) {

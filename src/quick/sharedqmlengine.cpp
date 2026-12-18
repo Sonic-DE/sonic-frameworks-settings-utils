@@ -15,6 +15,7 @@
 #include <QQmlNetworkAccessManagerFactory>
 #include <QQuickItem>
 #include <QResource>
+#include <QScopedValueRollback>
 #include <QTimer>
 
 #include "kcmutils_debug.h"
@@ -57,6 +58,8 @@ public:
     KLocalizedQmlContext *context{nullptr};
     QQmlContext *rootContext;
     bool delay;
+    // True while completeInitialization() creates the object synchronously
+    bool completing = false;
     std::shared_ptr<QQmlEngine> m_engine;
 };
 
@@ -158,7 +161,10 @@ std::shared_ptr<QQmlEngine> SharedQmlEngine::engine()
 QObject *SharedQmlEngine::rootObject() const
 {
     if (d->incubator.isLoading()) {
-        qCWarning(KCMUTILS_LOG) << "Trying to use rootObject before initialization is completed, whilst using setInitializationDelayed. Forcing completion";
+        // The object's own Component.onCompleted may ask for it while it's being completed
+        if (!d->completing) {
+            qCWarning(KCMUTILS_LOG) << "Trying to use rootObject before initialization is completed, whilst using setInitializationDelayed. Forcing completion";
+        }
         d->incubator.forceCompletion();
     }
     return d->incubator.object();
@@ -233,13 +239,18 @@ void SharedQmlEngine::completeInitialization(const QVariantMap &initialPropertie
     }
 
     d->incubator.setInitialProperties(initialProperties);
-    d->component->create(d->incubator, d->rootContext);
+    {
+        // Without an incubation controller, create() already runs Component.onCompleted
+        QScopedValueRollback completing(d->completing, !d->delay);
+        d->component->create(d->incubator, d->rootContext);
+        if (!d->delay) {
+            d->incubator.forceCompletion();
+        }
+    }
 
     if (d->delay) {
         d->checkInitializationCompleted();
     } else {
-        d->incubator.forceCompletion();
-
         if (!d->incubator.object()) {
             d->errorPrint(d->component, &d->incubator);
         }
