@@ -13,13 +13,6 @@ set_target_properties(KF6KCMUtilsCore PROPERTIES
     EXPORT_NAME KCMUtilsCore
 )
 
-ecm_qt_declare_logging_category(KF6KCMUtilsCore
-    HEADER kcmutilscore_debug.h
-    IDENTIFIER KCMUTILS_CORE_LOG
-    CATEGORY_NAME kf.kcmutils.core
-    DESCRIPTION "KCMUtilsCore"
-    EXPORT KCMUTILS_CORE
-)
 ecm_generate_export_header(KF6KCMUtilsCore
     BASE_NAME KCMUtilsCore
     GROUP_BASE_NAME KF

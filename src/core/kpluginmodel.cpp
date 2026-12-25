@@ -16,8 +16,6 @@
 
 #include <utility>
 
-#include "kcmutilscore_debug.h"
-
 class KPluginModelPrivate
 {
 public:

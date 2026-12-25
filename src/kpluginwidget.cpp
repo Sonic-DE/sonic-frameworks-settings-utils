@@ -10,7 +10,7 @@
 #include "kpluginproxymodel.h"
 #include "kpluginwidget_p.h"
 
-#include <kcmutils_debug.h>
+#include <Sonic/Logging/Log>
 
 #include <QApplication>
 #include <QCheckBox>
@@ -192,7 +192,7 @@ void KPluginWidget::showConfiguration(const QString &pluginId)
         auto delegate = static_cast<PluginDelegate *>(d->listView->itemDelegate());
         delegate->configure(idx);
     } else {
-        qCWarning(KCMUTILS_LOG) << "Could not find plugin" << pluginId;
+        sonicWarning() << "Could not find plugin" << pluginId;
     }
 }
 

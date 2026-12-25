@@ -20,7 +20,7 @@
 
 #include "quick/kquickconfigmodule.h"
 
-#include <kcmutils_debug.h>
+#include <Sonic/Logging/Log>
 #include <qquickitem.h>
 
 class QmlConfigModuleWidget;
@@ -231,8 +231,8 @@ Kirigami.ApplicationItem {
 
     d->rootPlaceHolder = qobject_cast<QQuickItem *>(component->create());
     if (!d->rootPlaceHolder) {
-        qCCritical(KCMUTILS_LOG) << component->errors();
-        qFatal("Failed to initialize KCModuleQML");
+        sonicCritical() << component->errors();
+        sonicFatal() << "Failed to initialize KCModuleQML";
     }
     d->rootPlaceHolder->setProperty("kcm", QVariant::fromValue(d->configModule));
     d->rootPlaceHolder->installEventFilter(d->widget);

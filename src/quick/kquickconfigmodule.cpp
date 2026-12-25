@@ -10,10 +10,10 @@
 */
 
 #include "kquickconfigmodule.h"
-#include "kcmutils_debug.h"
 #include "sharedqmlengine_p.h"
 
-#include <QDebug>
+#include <Sonic/Logging/Log>
+
 #include <QQmlContext>
 #include <QQmlEngine>
 #include <QQmlFileSelector>
@@ -120,13 +120,13 @@ QQuickItem *KQuickConfigModule::mainUi()
 
     QString resourcePath = d->getResourcePath(QStringLiteral("main.qml"));
 
-    qCDebug(KCMUTILS_LOG) << "Current platform is " << KRuntimePlatform::runtimePlatform();
+    sonicDebug() << "Current platform is " << KRuntimePlatform::runtimePlatform();
 
     const auto platforms = KRuntimePlatform::runtimePlatform();
     for (const QString &platform : platforms) {
         const QString platformResourcePath = d->getResourcePath(QString(QStringLiteral("main_%1.qml")).arg(platform));
         if (QResource r(platformResourcePath); r.isValid()) {
-            qCDebug(KCMUTILS_LOG) << "Found platform-specific QML main file at" << platformResourcePath;
+            sonicDebug() << "Found platform-specific QML main file at" << platformResourcePath;
             resourcePath = std::move(platformResourcePath);
             break;
         }
@@ -134,7 +134,7 @@ QQuickItem *KQuickConfigModule::mainUi()
 
     if (QResource r(resourcePath); !r.isValid()) {
         d->errorString = i18n("Could not find resource '%1'", resourcePath);
-        qCWarning(KCMUTILS_LOG) << "Could not find resource" << resourcePath;
+        sonicWarning() << "Could not find resource" << resourcePath;
         return nullptr;
     }
 
@@ -163,7 +163,7 @@ void KQuickConfigModule::push(const QString &fileName, const QVariantMap &initia
 
     const QString resourcePath = d->getResourcePath(fileName);
     if (QResource r(resourcePath); !r.isValid()) {
-        qCWarning(KCMUTILS_LOG) << "Requested resource" << resourcePath << "does not exist";
+        sonicWarning() << "Requested resource" << resourcePath << "does not exist";
     }
     QObject *object = d->engine->createObjectFromSource(d->getResourceUrl(resourcePath), d->engine->rootContext(), initialProperties);
 

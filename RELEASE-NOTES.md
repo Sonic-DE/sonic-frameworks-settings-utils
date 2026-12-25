@@ -5,6 +5,7 @@ Sonic Frameworks Settings Utils helps load and display the individual pages of S
 ## Unreleased
 
 - Settings pages shown inside other apps, such as the Welcome Center, now load and save their settings for every kind of settings page.
+- Settings pages, and the tool that opens a single settings page on its own, now keep their messages in SonicDE's usual log files.
 - Behind the scenes: settings pages no longer log a warning every time they open.
 
 ## 6.31.0 (2026-10-20)

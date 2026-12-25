@@ -11,6 +11,10 @@
 #include <QJsonObject>
 #include <QString>
 
+#include <Sonic/Logging/Logging>
+
+SONIC_LOGGING_COMPONENT("org.sonicde.frameworks.settings-utils.desktopfilegenerator")
+
 static QStringList jsonArrayToStringList(const QJsonArray &array)
 {
     QStringList list;
@@ -33,6 +37,8 @@ static void writeKeyValue(QFile *file, const QString &key, const QStringList &li
 int main(int argc, char **argv)
 {
     Q_ASSERT(argc == 3);
+    // Runs inside package builds: no log file, lines go to stderr.
+    Sonic::Logging::install({.writeLogFile = false});
     // Use QCoreApplication to parse arguments to handle encoding correctly
     QCoreApplication app(argc, argv);
     QString fileName = app.arguments().at(1);
@@ -40,7 +46,7 @@ int main(int argc, char **argv)
     QFile file(fileName);
     bool isOpen = file.open(QIODevice::ReadOnly);
     if (!isOpen) {
-        qCritical() << "Could not open file" << fileName;
+        sonicCritical() << "Could not open file" << fileName;
         exit(1);
     }
     QJsonDocument doc = QJsonDocument::fromJson(file.readAll());

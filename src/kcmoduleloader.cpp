@@ -12,7 +12,8 @@
 #include "kcmoduledata.h"
 #include "kcmoduleqml_p.h"
 #include "kquickconfigmoduleloader.h"
-#include <kcmutils_debug.h>
+
+#include <Sonic/Logging/Log>
 
 #include <QJsonArray>
 #include <QLabel>
@@ -92,7 +93,7 @@ KCModule *KCModuleLoader::loadModule(const KPluginMetaData &metaData, QWidget *p
         if (!qmlKcm->mainUi()) {
             return new KCMError(i18n("Error loading QML file."), qmlKcm->errorString(), parent);
         }
-        qCDebug(KCMUTILS_LOG) << "loaded KCM" << metaData.fileName();
+        sonicDebug() << "loaded KCM" << metaData.fileName();
         return new KCModuleQml(qmlKcm, parent);
     }
 
@@ -100,7 +101,7 @@ KCModule *KCModuleLoader::loadModule(const KPluginMetaData &metaData, QWidget *p
     const auto kcmoduleResult = KPluginFactory::instantiatePlugin<KCModule>(metaData, parent, pluginArgs);
 
     if (kcmoduleResult) {
-        qCDebug(KCMUTILS_LOG) << "loaded KCM" << metaData.fileName();
+        sonicDebug() << "loaded KCM" << metaData.fileName();
         return kcmoduleResult.plugin;
     }
 

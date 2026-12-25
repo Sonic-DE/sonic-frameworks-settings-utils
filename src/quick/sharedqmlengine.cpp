@@ -8,7 +8,6 @@
 #include "sharedqmlengine_p.h"
 
 #include <KLocalizedQmlContext>
-#include <QDebug>
 #include <QQmlContext>
 #include <QQmlEngine>
 #include <QQmlIncubator>
@@ -18,7 +17,7 @@
 #include <QScopedValueRollback>
 #include <QTimer>
 
-#include "kcmutils_debug.h"
+#include <Sonic/Logging/Log>
 
 using namespace Qt::StringLiterals;
 
@@ -74,10 +73,10 @@ void SharedQmlEnginePrivate::errorPrint(QQmlComponent *component, QQmlIncubator 
         return;
     }
 
-    qCWarning(KCMUTILS_LOG).noquote() << "Error loading QML file" << component->url().toString();
+    sonicWarning().noquote() << "Error loading QML file" << component->url().toString();
     for (const auto &error : errors) {
         constexpr const QLatin1String indent("    ");
-        qCWarning(KCMUTILS_LOG).noquote().nospace() << indent << error;
+        sonicWarning().noquote().nospace() << indent << error;
     }
 }
 
@@ -163,7 +162,7 @@ QObject *SharedQmlEngine::rootObject() const
     if (d->incubator.isLoading()) {
         // The object's own Component.onCompleted may ask for it while it's being completed
         if (!d->completing) {
-            qCWarning(KCMUTILS_LOG) << "Trying to use rootObject before initialization is completed, whilst using setInitializationDelayed. Forcing completion";
+            sonicWarning() << "Trying to use rootObject before initialization is completed, whilst using setInitializationDelayed. Forcing completion";
         }
         d->incubator.forceCompletion();
     }
@@ -229,7 +228,7 @@ void SharedQmlEngine::completeInitialization(const QVariantMap &initialPropertie
     }
 
     if (!d->component) {
-        qCWarning(KCMUTILS_LOG) << "No component for" << source();
+        sonicWarning() << "No component for" << source();
         return;
     }
 

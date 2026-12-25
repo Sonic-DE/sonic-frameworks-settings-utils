@@ -1,16 +1,9 @@
 # SPDX-FileCopyrightText: 2022 Alexander Lohnau <alexander.lohnau@gmx.de>
 # SPDX-License-Identifier: BSD-3-Clause
 
-add_library(kcmutils_logging_STATIC STATIC)
+add_library(kcmutils_logging_STATIC STATIC sonic_logging_component.cpp)
 set_target_properties(kcmutils_logging_STATIC PROPERTIES POSITION_INDEPENDENT_CODE ON)
-target_link_libraries(kcmutils_logging_STATIC PRIVATE Qt6::Core)
-ecm_qt_declare_logging_category(kcmutils_logging_STATIC
-    HEADER kcmutils_debug.h
-    IDENTIFIER KCMUTILS_LOG
-    CATEGORY_NAME kf.kcmutils
-    DESCRIPTION "KCMUtils"
-    EXPORT KCMUTILS
-)
+target_link_libraries(kcmutils_logging_STATIC PUBLIC Sonic::Logging)
 
 
 add_subdirectory(core)
@@ -96,12 +89,6 @@ install(FILES
 )
 
 install(TARGETS KF6KCMUtils EXPORT KF6KCMUtilsTargets ${KF_INSTALL_TARGETS_DEFAULT_ARGS})
-
-ecm_qt_install_logging_categories(
-    EXPORT KCMUTILS
-    FILE kcmutils.categories
-    DESTINATION "${KDE_INSTALL_LOGGINGCATEGORIESDIR}"
-)
 
 ecm_add_installed_library_check(KF6KCMUtils
     PACKAGE_NAME "KF6KCMUtils"

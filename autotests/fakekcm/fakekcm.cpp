@@ -10,6 +10,10 @@
 
 #include <QLabel>
 
+#include <Sonic/Logging/Log>
+
+SONIC_LOGGING_COMPONENT("org.sonicde.frameworks.settings-utils.fakekcm")
+
 class FakeKcm : public KCModule
 {
 public:
@@ -18,11 +22,11 @@ public:
     {
         auto label = new QLabel(widget());
         label->setText(QStringLiteral("Demo Text"));
-        qWarning() << Q_FUNC_INFO;
+        sonicWarning() << Q_FUNC_INFO;
     }
     void load() override
     {
-        qWarning() << Q_FUNC_INFO;
+        sonicWarning() << Q_FUNC_INFO;
         // The QObject hierarchy until we are at the KCMultiDialog
         auto p = parent()->parent()->parent()->parent();
         p->setProperty("loadcalled", p->property("loadcalled").toInt() + 1);

@@ -7,6 +7,10 @@
 
 #include <KQuickManagedConfigModule>
 
+#include <Sonic/Logging/Log>
+
+SONIC_LOGGING_COMPONENT("org.sonicde.frameworks.settings-utils.testqmlkcm")
+
 class TimeSettings : public KQuickManagedConfigModule
 {
     Q_OBJECT
@@ -14,11 +18,11 @@ public:
     TimeSettings(QObject *parent, const KPluginMetaData &data)
         : KQuickManagedConfigModule(parent, data)
     {
-        qWarning() << Q_FUNC_INFO;
+        sonicWarning() << Q_FUNC_INFO;
     }
     void load() override
     {
-        qWarning() << Q_FUNC_INFO;
+        sonicWarning() << Q_FUNC_INFO;
     }
 };
 

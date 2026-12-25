@@ -3,7 +3,7 @@
 
 add_executable(kcmdesktopfilegenerator kcmmetadatagenerator.cpp)
 add_executable(KF6::kcmdesktopfilegenerator ALIAS kcmdesktopfilegenerator )
-target_link_libraries(kcmdesktopfilegenerator Qt::Core)
+target_link_libraries(kcmdesktopfilegenerator Qt::Core Sonic::Logging)
 
 set(CMAKECONFIG_INSTALL_DIR "${KDE_INSTALL_CMAKEPACKAGEDIR}/KF6KCMUtils")
 install(TARGETS kcmdesktopfilegenerator EXPORT KF6KCMUtilsToolingTargets DESTINATION ${KDE_INSTALL_LIBEXECDIR_KF})

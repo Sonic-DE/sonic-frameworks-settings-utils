@@ -8,4 +8,5 @@ target_link_libraries(kcm_testqml
     KF6::CoreAddons
     KF6::I18n
     KF6KCMUtilsQuick
+    Sonic::Logging
 )

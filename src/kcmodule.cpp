@@ -8,7 +8,6 @@
 
 #include "kcmodule.h"
 #include "kabstractconfigmodule.h"
-#include "kcmutils_debug.h"
 
 #include <QVBoxLayout>
 

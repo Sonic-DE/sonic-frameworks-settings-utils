@@ -13,7 +13,8 @@
 #include "kcmoduleloader.h"
 #include "kcmoduleqml_p.h"
 #include "kcmultidialog_p.h"
-#include <kcmutils_debug.h>
+
+#include <Sonic/Logging/Log>
 
 #include <QApplication>
 #include <QDesktopServices>
@@ -363,7 +364,7 @@ void KCMultiDialog::slotHelpClicked()
     const QString helpExec = QStandardPaths::findExecutable(QStringLiteral("khelpcenter"));
     const bool foundExec = !helpExec.isEmpty();
     if (!foundExec) {
-        qCDebug(KCMUTILS_LOG) << "Couldn't find khelpcenter executable in PATH.";
+        sonicDebug() << "Couldn't find khelpcenter executable in PATH.";
     }
     if (foundExec && (docUrlScheme == QLatin1String("man") || docUrlScheme == QLatin1String("info"))) {
         QProcess::startDetached(helpExec, QStringList() << docUrl.toString());
@@ -420,7 +421,7 @@ KPageWidgetItem *KCMultiDialog::addModule(const KPluginMetaData &metaData, const
         KPageWidgetItem *siblingItem = model->item(model->index(row, 0));
         if (siblingItem->property("_k_weight").toInt() > weight) {
             // the item we found is heavier than the new module
-            // qDebug() << "adding KCM " << item->name() << " before " << siblingItem->name();
+            // sonicDebug() << "adding KCM " << item->name() << " before " << siblingItem->name();
             insertPage(siblingItem, item);
             if (siblingItem == currentPage()) {
                 updateCurrentPage = true;
@@ -431,7 +432,7 @@ KPageWidgetItem *KCMultiDialog::addModule(const KPluginMetaData &metaData, const
     }
     if (row == siblingCount) {
         // the new module is either the first or the heaviest item
-        // qDebug() << "adding KCM " << item->name() << " at the top level";
+        // sonicDebug() << "adding KCM " << item->name() << " at the top level";
         addPage(item);
     }
 

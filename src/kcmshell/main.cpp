@@ -11,7 +11,6 @@
 #include <QApplication>
 #include <QCommandLineOption>
 #include <QCommandLineParser>
-#include <QDebug>
 #include <QIcon>
 #include <QQmlEngine>
 #include <QRegularExpression>
@@ -26,7 +25,8 @@
 #include <KPageDialog>
 #include <KPluginMetaData>
 #include <KShell>
-#include <kcmutils_debug.h>
+
+#include <Sonic/Logging/Logging>
 
 #if HAVE_QTDBUS
 #include <QDBusConnection>
@@ -35,6 +35,8 @@
 
 #include <algorithm>
 #include <iostream>
+
+SONIC_LOGGING_COMPONENT("org.sonicde.frameworks.settings-utils.kcmshell")
 
 using namespace Qt::Literals;
 
@@ -89,6 +91,7 @@ public:
 
 int main(int argc, char *argv[])
 {
+    Sonic::Logging::install();
     const bool qpaVariable = qEnvironmentVariableIsSet("QT_QPA_PLATFORM");
     QApplication app(argc, argv);
     if (!qpaVariable) {
@@ -191,7 +194,7 @@ int main(int argc, char *argv[])
             });
             if (!found) {
                 metaDataList << KPluginMetaData(arg); // So that we show an error message in the dialog
-                qCWarning(KCMUTILS_LOG) << "Could not find KCM with given Id" << arg;
+                sonicWarning() << "Could not find KCM with given Id" << arg;
             }
         }
     }

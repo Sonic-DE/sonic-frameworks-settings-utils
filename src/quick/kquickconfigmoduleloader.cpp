@@ -5,7 +5,7 @@
 
 #include "kquickconfigmoduleloader.h"
 
-#include "kcmutils_debug.h"
+#include <Sonic/Logging/Log>
 
 #include <QJsonArray>
 #include <QQmlEngine>
@@ -40,7 +40,7 @@ KQuickConfigModuleLoader::loadModule(const KPluginMetaData &metaData, QObject *p
         kcm->setInternalEngine(engine);
 
         result.plugin = kcm;
-        qCDebug(KCMUTILS_LOG) << "loaded QML KCM" << metaData.fileName();
+        sonicDebug() << "loaded QML KCM" << metaData.fileName();
     } else {
         result.errorReason = KPluginFactory::INVALID_KPLUGINFACTORY_INSTANTIATION;
     }
